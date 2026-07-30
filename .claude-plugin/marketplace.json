@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "karpathy-extended-skills",
+  "description": "Behavioral guidelines for coding agents, derived from Andrej Karpathy's observations on common LLM coding mistakes, extended with a fifth principle on signaling uncertainty",
+  "owner": {
+    "name": "sudeepgupta90",
+    "url": "https://github.com/sudeepgupta90"
+  },
+  "plugins": [
+    {
+      "name": "karpathy-extended",
+      "source": "./",
+      "category": "workflow"
+    }
+  ]
+}

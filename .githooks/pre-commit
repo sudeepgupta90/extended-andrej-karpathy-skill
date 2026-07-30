@@ -1,0 +1,12 @@
+#!/bin/sh
+# Guards what a consumer's `/plugin install` depends on.
+# Enable once per clone: git config core.hooksPath .githooks
+
+cd "$(git rev-parse --show-toplevel)" || exit 1
+
+test -d .agents/skills/karpathy-extended || {
+  echo "pre-commit: .agents/skills/karpathy-extended does not resolve"; exit 1; }
+
+command -v claude >/dev/null || exit 0
+claude plugin validate . --strict >/dev/null 2>&1 || {
+  echo "pre-commit: manifest validation failed, run: claude plugin validate . --strict"; exit 1; }
